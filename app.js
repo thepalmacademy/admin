@@ -80,8 +80,9 @@ async function loadEmp(){
 $('add').onclick=async()=>{
   $('add').disabled=true;
   try{
-    const r=await api('register',{data:{fullName:$('eName').value,position:$('ePos').value,department:$('eDep').value,phone:$('ePhone').value}});
-    ['eName','ePos','eDep','ePhone'].forEach(i=>{$(i).value='';});
+    const pf=$('ePhoto').files&&$('ePhoto').files[0],photo=pf?await TPA.compress(pf):'';
+    const r=await api('register',{data:{fullName:$('eName').value,position:$('ePos').value,department:$('eDep').value,phone:$('ePhone').value,photo:photo}});
+    ['eName','ePos','eDep','ePhone','ePhoto'].forEach(i=>{$(i).value='';});
     msg('Employee added: '+r.fullName+'. Employee number: '+r.employeeNo);loadEmp();
   }catch(e){fail(e);}finally{$('add').disabled=false;}
 };
