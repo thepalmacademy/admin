@@ -29,7 +29,11 @@ function btn(text,cls,fn){const b=document.createElement('button');b.textContent
 
 /* tabs */
 const LOADERS={emp:loadEmp,log:loadLog,hol:loadHol};
-TABS.forEach(t=>{const b=document.createElement('button');b.id='t_'+t[0];b.textContent=t[1];b.onclick=()=>show(t[0]);$('tabs').appendChild(b);});
+function addBtn(k,l){const b=document.createElement('button');b.id='t_'+k;b.textContent=l;b.onclick=()=>show(k);$('tabs').appendChild(b);}
+TABS.forEach(t=>addBtn(t[0],t[1]));
+window.TPA={api:api,$:$,msg:msg,fail:fail,fill:fill,csv:csv,btn:btn,today:today,
+  loadEmps:async()=>{EMP=await api('employees');return EMP;},
+  addTab:(k,l,sec,loader)=>{sec.id='p_'+k;sec.hidden=true;$('app').appendChild(sec);TABS.push([k,l]);addBtn(k,l);LOADERS[k]=loader;}};
 function show(p){
   TABS.forEach(t=>{$('p_'+t[0]).hidden=t[0]!==p;$('t_'+t[0]).className=t[0]===p?'on':'';});
   if(LOADERS[p])LOADERS[p]();
