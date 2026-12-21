@@ -27,6 +27,13 @@ th,td{padding:8px;border-bottom:1px solid #e3e8ee;text-align:left;white-space:no
 .st-EXCUSED{color:#264a66;font-weight:bold}.st-PRESENT{color:#176b48;font-weight:bold}
 #msg{padding:10px;border-radius:8px;margin:8px 0;display:none;white-space:pre-wrap}
 .hl{height:46px;vertical-align:middle;margin-right:10px;background:#fff;padding:2px;border-radius:8px}
+.card{border:1px solid #e3e8ee;border-radius:10px;padding:14px;margin-bottom:14px}
+.fl{display:flex;flex-direction:column;font-size:12px;color:#5a6b7d;font-weight:bold;gap:3px;flex:1;min-width:130px}
+.fl>input,.fl>select{width:100%}
+.warn{background:#fff6dd;border:1px solid #f0d49a;color:#6b4a00;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.sum div{border:1px solid #e3e8ee;border-radius:8px;padding:8px 14px;text-align:center;min-width:90px}.sum b{display:block;font-size:20px}.sum span{font-size:12px;color:#5a6b7d}
+.onlyprint{display:none}
+@media print{@page{size:A4 landscape;margin:12mm}header,.top,.noprint,#msg{display:none!important}.onlyprint{display:block!important}body{background:#fff}main{max-width:none;padding:0}section{box-shadow:none;padding:0;margin:0}.wrap{overflow:visible}table{font-size:11px}th,td{padding:4px 6px}tr{break-inside:avoid}body.prep section:not(#p_rep){display:none!important}}
 </style>
 </head>
 <body>
@@ -85,5 +92,7 @@ th,td{padding:8px;border-bottom:1px solid #e3e8ee;text-align:left;white-space:no
 </div>
 </main>
 <script src="app.js"></script>
+<script src="corrections.js"></script>
+<script src="reports.js"></script>
 </body>
 </html>
