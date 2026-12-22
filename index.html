@@ -36,10 +36,27 @@ th,td{padding:8px;border-bottom:1px solid #e3e8ee;text-align:left;white-space:no
 @media print{@page{size:A4 landscape;margin:12mm}header,.top,.noprint,#msg{display:none!important}.onlyprint{display:block!important}body{background:#fff}main{max-width:none;padding:0}section{box-shadow:none;padding:0;margin:0}.wrap{overflow:visible}table{font-size:11px}th,td{padding:4px 6px}tr{break-inside:avoid}body.prep section:not(#p_rep){display:none!important}}
 .tabs button,#out{display:flex;align-items:center;gap:6px}
 button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* New design: centred header and grouped menu */
+header{background:#14265c;border-bottom:4px solid #b4232f;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+header .hl{display:block;margin:0 auto 6px;height:56px}
+#today{position:absolute;left:20px;top:24px;font-size:14px}
+body{position:relative}
+main{max-width:1280px}
+#out{position:absolute;right:20px;top:20px;background:#b4232f}
+.top{display:block}
+#tabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;padding-top:26px}
+#tabs button{position:relative;flex-direction:column;justify-content:center;min-height:82px;padding:6px;font-size:13px;background:#fff;color:#14265c;border:1px solid #dde2ee}
+#tabs button[hidden]{display:none}
+#tabs button.on{background:#c9d6f5;color:#14265c;box-shadow:inset 0 0 0 2px #14265c}
+#tabs button svg{width:34px;height:34px;fill:initial;stroke:none;stroke-width:initial;filter:drop-shadow(0 2px 2px #0000004d)}
+#tabs button[data-group]::before{content:attr(data-group);position:absolute;left:4px;top:-23px;color:#b4232f;font-size:14px}
+button.s{background:#14265c}
+@media screen and (max-width:800px){#today,#out{position:static}#out{margin:8px 0 0 auto}#tabs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}#tabs button{grid-column:auto!important;grid-row:auto!important}#tabs button[data-group]{grid-column:1!important}}
 </style>
 </head>
 <body>
-<header><h1><img class="hl" src="logo.png" alt=""><span id="school">THE PALM ACADEMY</span></h1><div>Administrator Dashboard</div></header>
+<header><h1><img class="hl" src="logo.png" alt=""><span id="school">THE PALM ACADEMY</span></h1><div>Administrator Dashboard</div><span id="today"></span></header>
 <main>
 <div id="msg"></div>
 
@@ -100,5 +117,27 @@ button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;s
 <script src="reports.js"></script>
 <script src="cards.js"></script>
 <script src="admins.js"></script>
+<script>
+(function(){
+var icons={"employees": "<svg width=\"34\" height=\"34\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" style=\"filter:drop-shadow(0 2px 2px #0000004d)\"><path d=\"M15 27c0-12 15-12 15 0z\" fill=\"#16a34a\"/><circle cx=\"22\" cy=\"11\" r=\"5\" fill=\"#c68658\"/><path d=\"M2 29c0-14 18-14 18 0z\" fill=\"#2563eb\"/><circle cx=\"11\" cy=\"12\" r=\"6\" fill=\"#e8b48a\"/><path d=\"M5 11c0-9 12-9 12 0-4 0-8-2-9-4 0 2-1 3-3 4z\" fill=\"#3b2416\"/></svg>", "id cards": "<svg width=\"34\" height=\"34\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" style=\"filter:drop-shadow(0 2px 2px #0000004d)\"><rect x=\"2\" y=\"6\" width=\"28\" height=\"21\" rx=\"3\" fill=\"#1d4ed8\"/><rect x=\"4\" y=\"11\" width=\"24\" height=\"14\" rx=\"2\" fill=\"#fff\"/><circle cx=\"10\" cy=\"16\" r=\"3\" fill=\"#e8b48a\"/><path d=\"M5 24c0-7 10-7 10 0z\" fill=\"#b4232f\"/><path d=\"M18 15h7M18 19h7M18 23h4\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "admins": "<svg width=\"34\" height=\"34\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" style=\"filter:drop-shadow(0 2px 2px #0000004d)\"><path d=\"M16 2l12 4v9c0 8-6 13-12 15C10 28 4 23 4 15V6z\" fill=\"#15803d\"/><path d=\"M16 5l9 3v7c0 6-4 10-9 12z\" fill=\"#22c55e\"/><path d=\"M10 16l4 4 8-8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>", "attendance log": "<svg width=\"34\" height=\"34\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" style=\"filter:drop-shadow(0 2px 2px #0000004d)\"><rect x=\"5\" y=\"4\" width=\"22\" height=\"26\" rx=\"3\" fill=\"#a16207\"/><rect x=\"8\" y=\"8\" width=\"16\" height=\"19\" rx=\"1\" fill=\"#fff\"/><rect x=\"11\" y=\"2\" width=\"10\" height=\"6\" rx=\"2\" fill=\"#94a3b8\"/><path d=\"M11 13l2 2 3-3M11 20l2 2 3-3\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M19 14h3M19 21h3\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "corrections": "<svg width=\"34\" height=\"34\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" style=\"filter:drop-shadow(0 2px 2px #0000004d)\"><path d=\"M5 27l2-8L21 5l6 6L13 25z\" fill=\"#facc15\"/><path d=\"M21 5l2-2a3 3 0 0 1 4 0l2 2a3 3 0 0 1 0 4l-2 2z\" fill=\"#f472b6\"/><path d=\"M5 27l2-8 6 6z\" fill=\"#e8b48a\"/><path d=\"M5 27l1-4 3 3z\" fill=\"#1f2937\"/></svg>", "holidays": "<svg width=\"34\" height=\"34\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" style=\"filter:drop-shadow(0 2px 2px #0000004d)\"><circle cx=\"23\" cy=\"9\" r=\"6\" fill=\"#f59e0b\"/><path d=\"M2 30c4-9 24-9 28 0z\" fill=\"#fcd34d\"/><path d=\"M14 26c0-7-1-10-3-13\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M11 13C6 8 2 11 2 16c3-3 6-3 9-3zm0 0c1-7 8-9 11-4-4-1-8 1-11 4zm0 0C8 6 3 5 2 8c4 0 7 2 9 5z\" fill=\"#16a34a\"/></svg>", "daily report": "<svg width=\"34\" height=\"34\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" style=\"filter:drop-shadow(0 2px 2px #0000004d)\"><rect x=\"3\" y=\"5\" width=\"26\" height=\"24\" rx=\"3\" fill=\"#fff\"/><path d=\"M3 8a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v5H3z\" fill=\"#dc2626\"/><rect x=\"8\" y=\"2\" width=\"3\" height=\"7\" rx=\"2\" fill=\"#475569\"/><rect x=\"21\" y=\"2\" width=\"3\" height=\"7\" rx=\"2\" fill=\"#475569\"/><rect x=\"13\" y=\"17\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#2563eb\"/><path d=\"M7 18h2M24 18h2M7 24h2M24 24h2\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "monthly report": "<svg width=\"34\" height=\"34\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" style=\"filter:drop-shadow(0 2px 2px #0000004d)\"><rect x=\"2\" y=\"3\" width=\"28\" height=\"26\" rx=\"3\" fill=\"#fff\"/><rect x=\"6\" y=\"17\" width=\"5\" height=\"9\" rx=\"1\" fill=\"#2563eb\"/><rect x=\"13.5\" y=\"8\" width=\"5\" height=\"18\" rx=\"1\" fill=\"#dc2626\"/><rect x=\"21\" y=\"13\" width=\"5\" height=\"13\" rx=\"1\" fill=\"#16a34a\"/></svg>", "reports / print": "<svg width=\"34\" height=\"34\" viewBox=\"0 0 32 32\" aria-hidden=\"true\" style=\"filter:drop-shadow(0 2px 2px #0000004d)\"><rect x=\"8\" y=\"2\" width=\"16\" height=\"12\" rx=\"1\" fill=\"#fff\"/><rect x=\"3\" y=\"11\" width=\"26\" height=\"13\" rx=\"3\" fill=\"#475569\"/><rect x=\"8\" y=\"18\" width=\"16\" height=\"12\" rx=\"1\" fill=\"#f8fafc\"/><path d=\"M11 22h10M11 26h7\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"25\" cy=\"15\" r=\"1.5\" fill=\"#4ade80\"/></svg>"};
+// menu name: [column, group title on the first button of each group]
+var place={"employees":[1,"Staff"],"id cards":[2],"admins":[3],"attendance log":[4,"Attendance"],"corrections":[5],"holidays":[6],"daily report":[7,"Reports"],"monthly report":[8],"reports / print":[9]};
+var tabs=document.getElementById("tabs");
+function style(){
+  tabs.querySelectorAll("button:not([data-done])").forEach(function(b){
+    var name=b.textContent.trim().toLowerCase(),p=place[name];
+    if(!p)return;
+    var old=b.querySelector("svg");if(old)old.remove();
+    b.insertAdjacentHTML("afterbegin",icons[name]);
+    b.style.gridColumn=p[0];b.style.gridRow=1;b.style.order=p[0];
+    if(p[1])b.setAttribute("data-group",p[1]);
+    b.setAttribute("data-done","1");
+  });
+}
+new MutationObserver(style).observe(tabs,{childList:true,subtree:true});
+style();
+document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric",year:"numeric"});
+})();
+</script>
 </body>
 </html>
