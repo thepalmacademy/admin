@@ -33,7 +33,7 @@ th,td{padding:8px;border-bottom:1px solid #e3e8ee;text-align:left;white-space:no
 .warn{background:#fff6dd;border:1px solid #f0d49a;color:#6b4a00;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px}
 .sum{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.sum div{border:1px solid #e3e8ee;border-radius:8px;padding:8px 14px;text-align:center;min-width:90px}.sum b{display:block;font-size:20px}.sum span{font-size:12px;color:#5a6b7d}
 .onlyprint{display:none}
-@media print{@page{size:A4 landscape;margin:12mm}header,.top,.noprint,#msg{display:none!important}.onlyprint{display:block!important}body{background:#fff}main{max-width:none;padding:0}section{box-shadow:none;padding:0;margin:0}.wrap{overflow:visible}table{font-size:11px}th,td{padding:4px 6px}tr{break-inside:avoid}body.prep section:not(#p_rep){display:none!important}}
+@media print{@page{margin:10mm}header,.top,.noprint,#msg{display:none!important}.onlyprint{display:block!important}body{background:#fff}main{max-width:none;padding:0}section{box-shadow:none;padding:0;margin:0}.wrap{overflow:visible}table{font-size:11px}th,td{padding:4px 6px}tr{break-inside:avoid}body.prep section:not(#p_rep){display:none!important}}
 .tabs button,#out{display:flex;align-items:center;gap:6px}
 button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
@@ -53,6 +53,46 @@ main{max-width:1280px}
 #tabs button[data-group]::before{content:attr(data-group);position:absolute;left:4px;top:-23px;color:#b4232f;font-size:14px}
 button.s{background:#14265c}
 @media screen and (max-width:800px){#today,#out{position:static}#out{margin:8px 0 0 auto}#tabs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}#tabs button{grid-column:auto!important;grid-row:auto!important}#tabs button[data-group]{grid-column:1!important}}
+</style>
+<style>
+@media screen{
+/* group boxes */
+#tabs{isolation:isolate;column-gap:20px;padding:34px 7px 8px}
+#tabs button[data-group]::before{top:-27px}
+#tabs button[data-group]::after{content:"";position:absolute;z-index:-1;left:-8px;top:-35px;width:calc(300% + 60px);height:calc(100% + 44px);background:var(--box,#fff);border:1px solid #cfd7ea;border-radius:14px;box-shadow:0 2px 8px #0001}
+#today{top:32px}
+#setBtn{position:absolute;right:20px;top:70px;background:#ffffff;color:#14265c;display:flex;gap:6px;align-items:center}
+#setBox{position:absolute;right:20px;top:118px;z-index:20;background:#fff;color:#172033;border:1px solid #ccd4dd;border-radius:12px;padding:14px;width:240px;box-shadow:0 8px 24px #0003;display:grid;gap:8px}
+#setBox[hidden]{display:none}
+/* colour styles */
+body.c-white header{background:#fff;color:#14265c}
+body.c-glass{background:linear-gradient(135deg,#c7d2fe,#fbcfe8,#bae6fd) fixed;--box:#ffffff55}
+body.c-glass header,body.c-glass section,body.c-glass #tabs button:not(.on){background:#ffffff80;color:#14265c;border:1px solid #fff}
+body.c-glass header,body.c-glass section{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.c-water{background:linear-gradient(180deg,#e0f7ff,#a5def2) fixed;--box:#ffffff80}
+body.c-water header{background:radial-gradient(ellipse at 30% 0,#7dd3fc,#0369a1 70%)}
+body.c-water #tabs button:not(.on){background:linear-gradient(#fff,#d5f1fd);border-color:#8fd0ee}
+body.c-green header{background:#123c2b}
+body.c-maroon header{background:#5b1425;border-color:#d4a017}
+}
+@media screen and (min-width:801px){
+body.n-compact #tabs button{flex-direction:row;min-height:44px;font-size:12px}
+body.n-compact #tabs button svg{width:22px;height:22px}
+body.n-side main{max-width:none}
+body.n-side #app:not([hidden]){display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:repeat(19,auto) 1fr;column-gap:14px;align-items:start}
+body.n-side #app>*{grid-column:2}
+body.n-side #app>.top{grid-column:1;grid-row:1/-1}
+body.n-side #tabs{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding:10px;background:var(--box,#fff);border-radius:14px;border:1px solid #cfd7ea}
+body.n-side #tabs button{flex-direction:row;justify-content:flex-start;min-height:46px;gap:10px}
+body.n-side #tabs button svg{width:26px;height:26px}
+body.n-side #tabs button[data-group]{margin-top:26px}
+body.n-side #tabs button[data-group]::before{top:-21px}
+body.n-side #tabs button[data-group]::after{display:none}
+}
+@media screen and (max-width:800px){#tabs{row-gap:44px}#setBtn{position:static;margin:8px 0 0 auto}#setBox{position:static;margin:8px 0 0 auto}}
+/* printing: fit portrait and landscape */
+@media print{body{display:block}main{width:100%;margin:0}table{width:100%!important;table-layout:auto}th,td{white-space:normal!important;overflow-wrap:break-word}thead{display:table-header-group}}
+@media print and (orientation:portrait){table{font-size:8.5px!important}th,td{padding:3px 2px!important;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -137,6 +177,22 @@ function style(){
 new MutationObserver(style).observe(tabs,{childList:true,subtree:true});
 style();
 document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric",year:"numeric"});
+})();
+</script>
+<script>
+(function(){
+var top_=document.querySelector("#app .top");
+top_.insertAdjacentHTML("beforeend",'<button type="button" id="setBtn">\u2699 Settings</button><div id="setBox" hidden><label class="fl">Menu style<select id="setNav"><option value="default">Default</option><option value="side">Side bar</option><option value="compact">Compact top menu</option></select></label><label class="fl">Color style<select id="setColor"><option value="default">Default (navy)</option><option value="white">White</option><option value="glass">Glassmorphism</option><option value="water">Water</option><option value="green">Palm green</option><option value="maroon">Maroon and gold</option></select></label></div>');
+var nav=document.getElementById("setNav"),col=document.getElementById("setColor"),box=document.getElementById("setBox");
+function apply(){
+  var c=document.body.classList;
+  Array.from(c).forEach(function(k){if(/^[nc]-/.test(k))c.remove(k)});
+  c.add("n-"+nav.value,"c-"+col.value);
+}
+try{nav.value=localStorage.getItem("palmNav")||"default";col.value=localStorage.getItem("palmColor")||"default"}catch(e){}
+nav.onchange=col.onchange=function(){apply();try{localStorage.setItem("palmNav",nav.value);localStorage.setItem("palmColor",col.value)}catch(e){}};
+document.getElementById("setBtn").onclick=function(){box.hidden=!box.hidden};
+apply();
 })();
 </script>
 </body>
