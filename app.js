@@ -29,7 +29,19 @@ function btn(text,cls,fn){const b=document.createElement('button');b.textContent
 
 /* tabs */
 const LOADERS={emp:loadEmp,log:loadLog,hol:loadHol};
-function addBtn(k,l){const b=document.createElement('button');b.id='t_'+k;b.textContent=l;b.onclick=()=>show(k);$('tabs').appendChild(b);}
+const ICO={
+emp:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+log:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h6"/>',
+day:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+mon:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+hol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+cor:'<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',
+rep:'<path d="M7 9V3h10v6M7 17H4v-6h16v6h-3M7 14h10v7H7z"/>',
+cards:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 14h4"/>',
+adm:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>'};
+const ico=k=>'<svg viewBox="0 0 24 24">'+(ICO[k]||'')+'</svg>';
+function addBtn(k,l){const b=document.createElement('button');b.id='t_'+k;b.innerHTML=ico(k);const sp=document.createElement('span');sp.textContent=l;b.appendChild(sp);b.onclick=()=>show(k);$('tabs').appendChild(b);}
 TABS.forEach(t=>addBtn(t[0],t[1]));
 window.TPA={api:api,$:$,msg:msg,fail:fail,fill:fill,csv:csv,btn:btn,today:today,
   loadEmps:async()=>{EMP=await api('employees');return EMP;},
@@ -48,9 +60,29 @@ $('go').onclick=async()=>{
   catch(e){fail(e);}finally{$('go').disabled=false;}
 };
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click();};
+$('out').innerHTML=ico('out')+'<span>Logout</span>';
 $('out').onclick=()=>logout();
 
 /* employees */
+function openEdit(e){
+  const m=document.createElement('div');m.style.cssText='position:fixed;inset:0;background:rgba(10,30,20,.55);display:grid;place-items:center;padding:16px;z-index:50';
+  const box=document.createElement('div');box.style.cssText='background:#fff;border-radius:12px;padding:20px;width:100%;max-width:400px';
+  const h=document.createElement('h3');h.textContent='Edit employee';box.appendChild(h);
+  const f={};
+  [['fullName','Full name *',e.name],['position','Position *',e.position],['department','Department',e.department],['phone','Phone',e.phone]].forEach(x=>{
+    const l=document.createElement('label');l.className='fl';l.style.marginBottom='8px';l.textContent=x[1];
+    const i=document.createElement('input');i.value=x[2]||'';l.appendChild(i);box.appendChild(l);f[x[0]]=i;
+  });
+  const bar=document.createElement('div');bar.className='bar';bar.style.marginTop='10px';
+  const close=()=>m.remove();
+  bar.appendChild(btn('Cancel','s',close));
+  bar.appendChild(btn('Save changes','',async()=>{
+    const data={};Object.keys(f).forEach(k=>{data[k]=f[k].value;});
+    try{const r=await api('update',{id:e.id,data:data});close();msg(r.unchanged?'No changes made.':e.name+' updated.');loadEmp();}
+    catch(x){close();fail(x);}
+  }));
+  box.appendChild(bar);m.appendChild(box);m.onclick=ev=>{if(ev.target===m)close();};document.body.appendChild(m);
+}
 async function loadEmp(){
   try{
     EMP=await api('employees');
@@ -59,6 +91,7 @@ async function loadEmp(){
       const tr=document.createElement('tr');
       [e.empNo||'-',e.id,e.name,e.position,e.department,e.phone,e.status].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
       const td=document.createElement('td'),on=e.status==='Active';
+      td.appendChild(btn('Edit','',()=>openEdit(e)));
       td.appendChild(btn(on?'Deactivate':'Activate','s',async()=>{
         if(on&&!confirm('Deactivate '+e.name+'?\nThey can no longer scan. Past records are kept.'))return;
         try{await api('setstatus',{id:e.id,status:on?'Inactive':'Active'});msg(e.name+(on?' deactivated.':' activated.'));loadEmp();}catch(x){fail(x);}
