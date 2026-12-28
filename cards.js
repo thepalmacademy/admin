@@ -15,7 +15,7 @@ st.textContent=`#cardSheet{display:none}.cardpair{display:block;white-space:nowr
 .idno{display:inline-block;margin-top:2mm;padding:.7mm 2mm;border:.3mm solid #14452f;border-radius:1mm;font-size:3mm;font-weight:800;color:#14452f}
 .idf{position:absolute;left:0;right:0;bottom:0;height:6.5mm;background:#14452f;color:#fff;font-size:2.1mm;letter-spacing:.2mm;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2mm}
 .idq{position:absolute;left:4mm;top:10mm;width:32mm;height:32mm;padding:1.5mm;border:.3mm solid #cdd9d2;background:#fff}.idq canvas,.idq img{width:100%!important;height:100%!important;display:block}
-.idt2{position:absolute;left:39mm;top:10mm;right:3.5mm}.idt2 h4{margin:0;font-size:3.1mm;color:#14452f;letter-spacing:.2mm}.idt2 p{margin:1.2mm 0 0;font-size:2.4mm;line-height:1.35;color:#33443b}
+.idt2{position:absolute;left:39mm;top:10mm;right:3.5mm}.idt2 h4{margin:0;font-size:3.1mm;color:#14452f;letter-spacing:.2mm}.idt2 p{margin:1.2mm 0 0;font-size:2.4mm;line-height:1.35;color:#33443b}.idt2 p.office{font-size:2.15mm;font-weight:700;color:#14452f;margin-top:.8mm}
 .idsig{position:absolute;left:39mm;right:3.5mm;bottom:9mm;border-top:.25mm solid #333;font-size:2mm;padding-top:.6mm;color:#333}
 @page cards{size:A4 portrait;margin:8mm}@media print{body.pcards header,body.pcards main{display:none!important}body.pcards #cardSheet{display:block;page:cards}}`;
 document.head.appendChild(st);
@@ -41,6 +41,7 @@ function side(e,front){
     c.appendChild(q);
     const t=mk('div','idt2');t.appendChild(mk('h4',null,'SCAN TO RECORD ATTENDANCE'));
     t.appendChild(mk('p',null,'This card is the property of '+SCHOOL+'. If found, please return it to the school office.'));
+    t.appendChild(mk('p','office','School office: 0777250676 / 0705992400'));
     c.appendChild(t);c.appendChild(mk('div','idsig','Authorised signature'));c.appendChild(mk('div','idf',e.id+'   |   Issued '+issued()));
   }
   return c;
