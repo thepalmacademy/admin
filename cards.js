@@ -40,8 +40,8 @@ function side(e,front){
     else q.appendChild(mk('span',null,'QR library not loaded'));
     c.appendChild(q);
     const t=mk('div','idt2');t.appendChild(mk('h4',null,'SCAN TO RECORD ATTENDANCE'));
-    t.appendChild(mk('p',null,'This card is the property of '+SCHOOL+'. If found, please return it to the school office.'));
-    t.appendChild(mk('p','office','School office: 0777250676 / 0705992400'));
+    t.appendChild(mk('p',null,'This card is the property of '+SCHOOL+'. If found, please return it to the school office, or call:'));
+    t.appendChild(mk('p','office','0777250676 / 0705992400'));
     c.appendChild(t);c.appendChild(mk('div','idsig','Authorised signature'));c.appendChild(mk('div','idf',e.id+'   |   Issued '+issued()));
   }
   return c;
